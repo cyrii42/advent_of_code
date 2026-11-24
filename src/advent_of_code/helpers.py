@@ -4,6 +4,7 @@ from rich import print
 
 from advent_of_code.constants import LATEST_AOC_YEAR, SOLUTIONS_DIR, TZ
 
+
 def get_now_string():
     return dt.datetime.now(tz=TZ).strftime("%Y-%m-%dT%H:%M:%S%:z")
 
@@ -25,7 +26,6 @@ def validate_year_and_day(year: int|str, day: int|str) -> None:
         raise ValueError(f"Invalid day: {day} (must be between 1 and 25)")
     if year == dt.date.today().year and day > dt.date.today().day:
         raise ValueError(f"Invalid day: {day} (must be between 1 and {dt.date.today().day})")
-    return None
 
 def make_solution_dirs():
     for x in range(2015, LATEST_AOC_YEAR+1):

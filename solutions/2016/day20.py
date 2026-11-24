@@ -19,7 +19,7 @@ def parse_data(data: str):
     for line in line_list:
         num1, num2 = line.split('-')
         pair_list.append((int(num1), int(num2)))
-    pair_list = list(sorted(pair_list))
+    pair_list = sorted(pair_list)
     return pair_list
 
 def part_one(data: str):

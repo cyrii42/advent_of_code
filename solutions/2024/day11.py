@@ -1,28 +1,21 @@
 '''--- Day 11: Plutonian Pebbles ---'''
 
-from pathlib import Path
-from rich import print
-from pprint import pprint
-from copy import deepcopy
-from typing import NamedTuple, Protocol, Optional
-from enum import Enum
 from dataclasses import dataclass, field
-from string import ascii_letters
-import itertools
-import functools
-import pandas as pd
-import numpy as np
+from pathlib import Path
+
 from alive_progress import alive_it
+from rich import print
+
 from advent_of_code.constants import DATA_DIR
 
 EXAMPLE = DATA_DIR / '2024_day11_example.txt'
 INPUT = DATA_DIR / '2024_day11_input.txt'
 
 def ingest_data(filename: Path) -> list[str]:
-    with open(filename, 'r') as f:
+    with open(filename) as f:
         return f.read().split()
 
-class Stone():
+class Stone:
     def __init__(self, num: str | int):
         if isinstance(num, str):
             self.num_str = num
@@ -35,7 +28,7 @@ class Stone():
         return f"{self.num_str}"
 
 @dataclass
-class StoneLine():
+class StoneLine:
     stones: list[Stone]
     stone_dict: dict[int, int] = field(default_factory=dict, repr=False)
 
@@ -54,7 +47,7 @@ class StoneLine():
         for num_int, num_occurrences in self.stone_dict.items():
             new_stones = transform_stone(Stone(num_int))
             for new_stone in new_stones:
-                if new_stone.num_int in new_dict.keys():
+                if new_stone.num_int in new_dict:
                     new_dict[new_stone.num_int] += num_occurrences
                 else:
                     new_dict[new_stone.num_int] = num_occurrences

@@ -1,7 +1,9 @@
 from collections import defaultdict
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Callable, NamedTuple, Optional
+from typing import NamedTuple
+
 from rich import print
 
 import advent_of_code as aoc
@@ -33,7 +35,7 @@ class Sample(NamedTuple):
     
 @dataclass
 class Computer:
-    instructions: Optional[list[Instruction]] = field(repr=False, 
+    instructions: list[Instruction] | None = field(repr=False, 
                                               default=None)
     register_dict: dict[int, int] = field(init=False)
     opcode_list: list[Callable] = field(default_factory=list)
@@ -297,8 +299,8 @@ def create_opcode_dict(comp: Computer,
             if len(opcodes) == 1:
                 opcode = opcodes.pop()
                 final_dict[opcode] = func
-                for func in func_dict.keys():
-                    func_dict[func].discard(opcode)
+                for func in func_dict:
+                    opcodes.discard(opcode)
     return final_dict
 
 def part_two(data: str):

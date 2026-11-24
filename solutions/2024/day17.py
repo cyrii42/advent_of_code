@@ -1,19 +1,11 @@
 '''--- Day 17: Chronospatial Computer ---'''
 
-import functools
-import itertools
 import math
+from collections.abc import Callable
 from copy import deepcopy
 from dataclasses import dataclass, field
-from enum import Enum, IntEnum
 from pathlib import Path
-from pprint import pprint
-from string import ascii_letters
-from typing import Callable, NamedTuple, Optional, Protocol
 
-import numpy as np
-import pandas as pd
-from alive_progress import alive_it
 from rich import print
 
 from advent_of_code.constants import DATA_DIR
@@ -221,8 +213,8 @@ outputs Reg B mod 8
         self.reg_c = result
 
 def read_data(filename: Path) -> Computer:
-    with open(filename, 'r') as f:
-        line_list = [line.strip('\n') for line in f.readlines()]
+    with open(filename) as f:
+        line_list = [line.strip('\n') for line in f]
         reg_a = int(''.join(char for char in line_list[0] if char.isdigit()))
         reg_b = int(''.join(char for char in line_list[1] if char.isdigit()))
         reg_c = int(''.join(char for char in line_list[2] if char.isdigit()))
@@ -274,7 +266,6 @@ def part_two_example():
     #     else:
     #         value += 8
     
-# 
 def part_two(filename: Path):
     comp = read_data(filename)
     input_prog = deepcopy(comp.program)

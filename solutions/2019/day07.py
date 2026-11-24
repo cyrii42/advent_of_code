@@ -1,10 +1,11 @@
 import itertools
-from collections import deque
+from collections.abc import Callable
 from pathlib import Path
-from typing import Callable, Any
+from typing import Any
+
+from intcode import AwaitingInput, IntCode, IntCodeReturnType, parse_intcode_program
 from rich import print
 
-from intcode import IntCode, IntCodeReturnType, AwaitingInput, parse_intcode_program
 import advent_of_code as aoc
 
 CURRENT_FILE = Path(__file__)

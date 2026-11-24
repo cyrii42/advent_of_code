@@ -1,8 +1,9 @@
 import pathlib
-from typing import Generator
+from collections.abc import Generator
 
 import numpy as np
 from rich import print
+
 import advent_of_code as aoc
 
 CURRENT_FILE = pathlib.Path(__file__)

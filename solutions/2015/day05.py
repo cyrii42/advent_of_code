@@ -39,7 +39,6 @@ def apply_part_2_rule_1(string: str) -> bool:
     ''' Determines whether the input string contains a pair of any two 
     letters that appears at least twice in the string without overlapping, 
     like xyxy (xy) or aabcdefgaa (aa), but not like aaa (aa, but it overlaps). '''
-    ...
     pair_list = []
     for i, char in enumerate(string):
         if i+1 == len(string):
@@ -59,7 +58,6 @@ def apply_part_2_rule_2(string: str) -> bool:
     ''' Determine whether the input string contains at least one letter that 
     repeats with exactly one letter between them, like xyx, abcdefeghi (efe), 
     or even aaa. '''
-    ...
     for i, char in enumerate(string):
         if i+2 == len(string):
             return False

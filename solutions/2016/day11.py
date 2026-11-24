@@ -1,24 +1,10 @@
-import functools
-import hashlib
 import itertools
-import json
-import math
-import operator
-import os
 import pathlib
-import re
-from copy import deepcopy
-from dataclasses import dataclass, field
-from enum import Enum, IntEnum, StrEnum
-from string import ascii_letters, ascii_lowercase, ascii_uppercase
-from typing import Callable, Generator, Literal, NamedTuple, Optional, Protocol, Self, Sequence
+from collections.abc import Sequence
+from dataclasses import dataclass
+from enum import Enum
 
-import numpy as np
-import pandas as pd
-import polars as pl
-from alive_progress import alive_it
 from rich import print
-from rich.table import Table
 
 import advent_of_code as aoc
 
@@ -70,7 +56,7 @@ class State:
     items: list[Item]
     # valid_next_states: list["State"] = field(init=False)
 
-    def get_potential_items_to_move(self) -> Sequence[tuple[Item, Optional[Item]]]:
+    def get_potential_items_to_move(self) -> Sequence[tuple[Item, Item | None]]:
         combo_list = [(item, None) for item in self.items]
         for floor in range(1, TOP_FLOOR + 1):
             items_on_floor = (item for item in self.items if item.floor == floor)

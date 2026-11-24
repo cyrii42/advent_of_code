@@ -2,6 +2,7 @@ import itertools
 from dataclasses import dataclass
 from enum import Enum
 from pathlib import Path
+
 from alive_progress import alive_it
 from rich import print
 

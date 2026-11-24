@@ -1,19 +1,11 @@
 '''--- Day 13: Claw Contraption ---'''
 
-import math
+from dataclasses import dataclass
 from pathlib import Path
+from typing import NamedTuple
+
 from rich import print
-from pprint import pprint
-from copy import deepcopy
-from typing import NamedTuple, Protocol, Optional
-from enum import Enum, IntEnum
-from dataclasses import dataclass, field
-from string import ascii_letters
-import itertools
-import functools
-import pandas as pd
-import numpy as np
-from alive_progress import alive_it
+
 from advent_of_code.constants import DATA_DIR
 
 EXAMPLE = DATA_DIR / '2024_day13_example.txt'
@@ -26,7 +18,7 @@ class Coordinate(NamedTuple):
     y: int
 
 @dataclass
-class Machine():
+class Machine:
     button_a: Coordinate
     button_b: Coordinate
     prize_location: Coordinate
@@ -59,11 +51,10 @@ class Machine():
         px = self.prize_location.x + 10_000_000_000_000
         py = self.prize_location.y + 10_000_000_000_000
 
-        ...
 
 def ingest_data(filename: Path) -> list[Machine]:
-    with open(filename, 'r') as f:
-        line_list = [line.strip('\n') for line in f.readlines()]
+    with open(filename) as f:
+        line_list = [line.strip('\n') for line in f]
         line_list = [line for line in line_list if line != '']
 
     data_list = []

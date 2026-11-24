@@ -1,19 +1,10 @@
 '''--- Day 14: Restroom Redoubt ---'''
 
-import math
+from dataclasses import dataclass
 from pathlib import Path
+
 from rich import print
-from pprint import pprint
-from copy import deepcopy
-from typing import NamedTuple, Protocol, Optional
-from enum import Enum, IntEnum
-from dataclasses import dataclass, field
-from string import ascii_letters
-import itertools
-import functools
-import pandas as pd
-import numpy as np
-from alive_progress import alive_it
+
 from advent_of_code.constants import DATA_DIR
 
 EXAMPLE = DATA_DIR / '2024_day14_example.txt'
@@ -23,7 +14,7 @@ SPACE_WIDTH = 101
 SPACE_HEIGHT = 103
 
 @dataclass
-class Robot():
+class Robot:
     px: int
     py: int
     vx: int
@@ -50,8 +41,8 @@ class Robot():
         
 
 def ingest_data(filename: Path) -> list[Robot]:
-    with open(filename, 'r') as f:
-        line_list = [line.strip('\n') for line in f.readlines()]
+    with open(filename) as f:
+        line_list = [line.strip('\n') for line in f]
 
     return [process_robot_data(data) for data in line_list]
 

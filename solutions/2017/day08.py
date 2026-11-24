@@ -1,7 +1,9 @@
 import operator
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Callable, NamedTuple
+from typing import NamedTuple
+
 from rich import print
 
 import advent_of_code as aoc

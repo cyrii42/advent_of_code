@@ -1,9 +1,7 @@
 import bisect
-import math
 import pathlib
 from collections import deque
 
-from alive_progress import alive_bar
 from rich import print
 
 import advent_of_code as aoc

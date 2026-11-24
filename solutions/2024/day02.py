@@ -1,14 +1,15 @@
 '''--- Day 2: Red-Nosed Reports ---'''
 
 from pathlib import Path
+
 from advent_of_code.constants import DATA_DIR
 
 EXAMPLE = DATA_DIR / '2024_day2_example.txt'
 INPUT = DATA_DIR / '2024_day2_input.txt'
 
 def ingest_data(filename: Path) -> list[list[int]]:
-    with open(filename, 'r') as f:
-        lines = [line.strip('\n').split() for line in f.readlines()]
+    with open(filename) as f:
+        lines = [line.strip('\n').split() for line in f]
         
     output_list = []
     for line in lines:

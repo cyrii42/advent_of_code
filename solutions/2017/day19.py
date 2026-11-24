@@ -2,7 +2,6 @@ import sys
 from dataclasses import dataclass, field
 from enum import Enum
 from pathlib import Path
-from typing import Optional
 
 from rich import print
 
@@ -92,7 +91,7 @@ def determine_next_direction(node: Node, next_node: Node) -> Direction:
 def walk_path(graph: dict[Node, list[Node]],
               node: Node,
               dir: Direction = Direction.SOUTH,
-              visited: Optional[list[tuple[Node, Direction]]] = None
+              visited: list[tuple[Node, Direction]] | None = None
               ) -> tuple[str, int]:
     if not visited:
         visited = []

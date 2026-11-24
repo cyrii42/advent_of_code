@@ -1,6 +1,7 @@
-from advent_of_code.models import Puzzle
 from advent_of_code.exceptions import PuzzleNotFound
 from advent_of_code.helpers import validate_year_and_day
+from advent_of_code.models import Puzzle
+
 
 def get_example(year: int, day: int) -> str:
     validate_year_and_day(year, day)

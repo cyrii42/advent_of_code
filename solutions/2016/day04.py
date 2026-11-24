@@ -56,8 +56,8 @@ class RoomInfo:
         return output_str  
 
 def parse_data(data_file: pathlib.Path) -> list[RoomInfo]:
-    with open(data_file, 'r') as f:
-        line_list = [line.strip('\n') for line in f.readlines()]
+    with open(data_file) as f:
+        line_list = [line.strip('\n') for line in f]
 
     return [RoomInfo.from_str(line) for line in line_list]
     

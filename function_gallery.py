@@ -1,7 +1,8 @@
-from enum import Enum, IntEnum, StrEnum
-from typing import NamedTuple, Callable, Any
-from dataclasses import dataclass, field
 from collections import deque
+from collections.abc import Callable
+from enum import Enum, IntEnum
+from typing import Any, NamedTuple
+
 
 def run_tests(tests: list[tuple[str, Any]], fn: Callable):
     for i, example in enumerate(tests, start=1):

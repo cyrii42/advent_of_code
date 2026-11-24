@@ -1,12 +1,10 @@
-from pathlib import Path
 
 import pytest
 from bs4 import BeautifulSoup
 
-import advent_of_code.html_parsing as html
 import advent_of_code.exceptions as exc
-from advent_of_code.constants import LATEST_AOC_YEAR, PART_ONE_SOLVED_TEXT, PART_TWO_SOLVED_TEXT, ROOT_DIR
-from advent_of_code.models import Puzzle
+import advent_of_code.html_parsing as html
+from advent_of_code.constants import ROOT_DIR
 
 TEST_HTML_DIR = ROOT_DIR / 'tests' / 'mock_html'
 

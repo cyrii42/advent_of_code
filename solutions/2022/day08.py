@@ -1,13 +1,11 @@
 '''--- Day 8: Treetop Tree House ---'''
 
 import math
-from copy import deepcopy
+from dataclasses import dataclass
 from enum import Enum
-from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Literal, NamedTuple, Optional, Self
+from typing import Self
 
-from alive_progress import alive_it
 from rich import print
 
 from advent_of_code.constants import DATA_DIR
@@ -18,7 +16,7 @@ INPUT = DATA_DIR / '2022_day8_input.txt'
 
 def ingest_data(filename: Path):
     with open(filename) as f:
-        line_list = [line.strip('\n') for line in f.readlines()]
+        line_list = [line.strip('\n') for line in f]
     return line_list
 
 def make_column_lists(row_list: list[str]) -> list[str]:
@@ -35,13 +33,13 @@ class Direction(Enum):
     DOWN = 4
 
 @dataclass
-class Tree():
+class Tree:
     row: int
     col: int
     num: int
 
 @dataclass
-class Map():
+class Map:
     tree_list: list[Tree]
 
     @property
@@ -120,11 +118,11 @@ def part_two(filename: Path):
     return map.get_part_two_answer()
 
 def main():
-    print(f"Part One (example):  {part_one(EXAMPLE)}") # 
-    print(f"Part One (input):  {part_one(INPUT)}") # 
+    print(f"Part One (example):  {part_one(EXAMPLE)}")
+    print(f"Part One (input):  {part_one(INPUT)}")
     
-    print(f"Part Two (example):  {part_two(EXAMPLE)}") # 
-    print(f"Part Two (input):  {part_two(INPUT)}") # 
+    print(f"Part Two (example):  {part_two(EXAMPLE)}")
+    print(f"Part Two (input):  {part_two(INPUT)}")
 
     # random_tests()
 

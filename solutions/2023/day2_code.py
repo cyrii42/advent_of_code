@@ -13,7 +13,7 @@ test_dict = {
     }
 
 
-class Game():
+class Game:
     def __init__(self, id: int, game_string: str):
         self.id = id
         self.game_string = game_string
@@ -23,8 +23,7 @@ class Game():
         for subset in self.subsets_list:
             subset_dict = {color.split()[1]: int(color.split()[0]) for color in subset}
             for color, num in subset_dict.items():
-                if num > self.max_colors[color]:
-                    self.max_colors[color] = num
+                self.max_colors[color] = max(self.max_colors[color], num)
 
         self.power = self.max_colors['green'] * self.max_colors['red'] * self.max_colors['blue']
 

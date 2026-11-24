@@ -1,5 +1,6 @@
 from enum import Enum
 
+
 class ResponseType(Enum):
     NOT_YET_SUBMITTED = 1
     NO_RESPONSE = 2

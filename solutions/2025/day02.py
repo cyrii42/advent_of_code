@@ -1,6 +1,6 @@
 import math
+from collections.abc import Callable
 from pathlib import Path
-from typing import Callable
 
 from rich import print
 

@@ -1,14 +1,11 @@
 '''--- Day 5: If You Give A Seed A Fertilizer ---'''
-import itertools
 from dataclasses import dataclass, field
-from pprint import pprint
 
-from day5_data_ingestion import (process_maps, process_seeds,
-                                 process_test_maps, process_test_seeds)
+from day5_data_ingestion import process_maps, process_seeds
 
 
 @dataclass
-class MapRow():
+class MapRow:
     destination_range_start: int = field(repr=False)
     source_range_start: int = field(repr=False)
     range_length: int = field(repr=False)
@@ -30,7 +27,7 @@ class MapRow():
         return range(self.destination_range_start, destination_range_end)
     
 @dataclass
-class Map():
+class Map:
     source_type: str
     destination_type: str
     rows: list[MapRow] = field(repr=False)
@@ -45,12 +42,12 @@ class Map():
 
 
 @dataclass
-class Seed():
+class Seed:
     seed_num: int
 
 
 @dataclass
-class SeedGroup():
+class SeedGroup:
     seed_range_start: int = field(repr=False)
     seed_range_length: int = field(repr=False)
     seed_range_end: int = field(init=False, repr=False)
@@ -115,7 +112,7 @@ def main():
 def create_seed_groups(raw_seeds_list: list[int]) -> list[SeedGroup]:
     range_start_nums = [n for i, n in enumerate(raw_seeds_list) if (i % 2 == 0)]
     range_length_nums = [n for i, n in enumerate(raw_seeds_list) if (i % 2 != 0)]
-    seed_group_list = [SeedGroup(range_start_nums[i], range_length_nums[i]) for i, x in enumerate(range_start_nums)]
+    seed_group_list = [SeedGroup(x, range_length_nums[i]) for i, x in enumerate(range_start_nums)]
     return sorted(seed_group_list, key=lambda x: x.seed_range_start)
 
 

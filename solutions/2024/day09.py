@@ -1,17 +1,11 @@
 '''--- Day 9: Disk Fragmenter ---'''
 
-from pathlib import Path
-from rich import print
-from pprint import pprint
-from copy import deepcopy
-from typing import NamedTuple, Protocol, Optional
-from enum import Enum
 from dataclasses import dataclass, field
-from string import ascii_letters
-import itertools
-import pandas as pd
-import numpy as np
+from pathlib import Path
+
 from alive_progress import alive_it
+from rich import print
+
 from advent_of_code.constants import DATA_DIR
 
 EXAMPLE = DATA_DIR / '2024_day9_example.txt'
@@ -19,22 +13,22 @@ INPUT = DATA_DIR / '2024_day9_input.txt'
 
 
 def ingest_data(filename: Path) -> str:
-    with open(filename, 'r') as f:
+    with open(filename) as f:
         return f.read()
 
 
 @dataclass
-class File():
+class File:
     length: int
-    id: Optional[int] = None
+    id: int | None = None
 
 @dataclass
-class Block():
+class Block:
     index: int
-    id: Optional[int] = None
+    id: int | None = None
 
 @dataclass
-class Filesystem():
+class Filesystem:
     files: list[File]
     blocks: list[Block] = field(default_factory=list)
 

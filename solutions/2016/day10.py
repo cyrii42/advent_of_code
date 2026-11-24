@@ -1,8 +1,9 @@
+import operator
 import pathlib
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from enum import Enum
-import operator
-from typing import NamedTuple, Optional, Callable
+from typing import NamedTuple
 
 from rich import print
 
@@ -60,9 +61,9 @@ class OutputBin:
 @dataclass
 class Bot:
     id: int
-    chip_1: Optional[int] = None
-    chip_2: Optional[int] = None
-    inst: Optional[BotInstruction] = None
+    chip_1: int | None = None
+    chip_2: int | None = None
+    inst: BotInstruction | None = None
 
     @property
     def ready(self) -> bool:

@@ -55,7 +55,6 @@ def check_test_one(password: str) -> bool:
             return True
 
     return False
-    ...
 
 def check_test_two(password: str) -> bool:
     ''' Passwords may not contain the letters i, o, or l, as these letters can be 
@@ -77,7 +76,6 @@ def check_test_three(password: str) -> bool:
             pairs_found.append(f"{char}{password[i+1]}")
 
     return len(pairs_found) >= 2
-    ...
 
 def check_all_tests(password: str) -> bool:
     if not check_test_zero(password):

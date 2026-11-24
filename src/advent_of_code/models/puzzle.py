@@ -1,21 +1,28 @@
 from dataclasses import dataclass, field
-from typing import Optional, Literal, Self
+from typing import Literal, Self
 
 import sqlalchemy as db
-from sqlalchemy.exc import IntegrityError
 from bs4 import BeautifulSoup
 from loguru import logger
+from sqlalchemy.exc import IntegrityError
 
 from advent_of_code.constants import SQLITE_URL
-from advent_of_code.sql_schema import puzzles_table, answers_table
-from advent_of_code.exceptions import (ElementNotFound, AOCLoginException, PuzzleNotFound, 
-                                       PuzzleAnswerAlreadySubmitted, PuzzleLevelAlreadySolved)
+from advent_of_code.exceptions import (
+    AOCLoginException,
+    ElementNotFound,
+    PuzzleAnswerAlreadySubmitted,
+    PuzzleLevelAlreadySolved,
+    PuzzleNotFound,
+)
 from advent_of_code.helpers import validate_year_and_day
-from advent_of_code.server import get_raw_html_from_server, get_input_from_server
-from advent_of_code.html_parsing import (get_puzzle_title_and_descriptions_from_soup,
-                                         get_solved_statuses_from_soup, 
-                                         get_example_from_soup,
-                                         get_answers_from_soup)
+from advent_of_code.html_parsing import (
+    get_answers_from_soup,
+    get_example_from_soup,
+    get_puzzle_title_and_descriptions_from_soup,
+    get_solved_statuses_from_soup,
+)
+from advent_of_code.server import get_input_from_server, get_raw_html_from_server
+from advent_of_code.sql_schema import answers_table, puzzles_table
 
 from .puzzle_answer import PuzzleAnswer
 
@@ -50,7 +57,7 @@ class Puzzle:
     def update_answers_in_db_answer_table(self) -> None:
         if not self.part_1_answer and not self.part_2_answer:
             logger.debug(f"{self.year} DAY {self.day:02d} (ID: {self.id}) | No correct answers found.")
-            return None
+            return
 
         for level in [1, 2]:
             if not [x for x in self.answers if x.correct and x.level == level]:
@@ -71,7 +78,7 @@ class Puzzle:
 
     def find_answers_in_raw_html(self) -> None:
         if not self.raw_html:
-            return None
+            return
         
         soup = BeautifulSoup(self.raw_html, 'html.parser')
         answer_p_tags = [p for p in soup.find_all('p') 
@@ -128,7 +135,7 @@ class Puzzle:
 
     def check_answers_in_list(self) -> None:
         if not self.answers:
-            return None
+            return
 
         correct_answers_part_1 = [x for x in self.answers if x.correct and x.level == 1]
         correct_answers_part_2 = [x for x in self.answers if x.correct and x.level == 2]
@@ -142,7 +149,7 @@ class Puzzle:
 
     def submit_answer(self, 
                       answer: str|int, 
-                      level: Optional[Literal[1, 2]] = None,
+                      level: Literal[1, 2] | None = None,
                       force: bool = False
                       ) -> PuzzleAnswer:
         if not isinstance(answer, str):

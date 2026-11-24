@@ -2,6 +2,7 @@ from dataclasses import dataclass, field
 from enum import Enum, IntEnum
 from pathlib import Path
 from typing import NamedTuple
+
 from rich import print
 
 import advent_of_code as aoc
@@ -10,9 +11,9 @@ CURRENT_FILE = Path(__file__)
 YEAR = int(CURRENT_FILE.parts[-2])
 DAY = int(CURRENT_FILE.stem.removeprefix('day')[0:2])
 
-with open(aoc.DATA_DIR / '2018.13_example.txt', 'r') as f:
+with open(aoc.DATA_DIR / '2018.13_example.txt') as f:
     EXAMPLE = f.read()
-with open(aoc.DATA_DIR / '2018.13_example_part_two.txt', 'r') as f:
+with open(aoc.DATA_DIR / '2018.13_example_part_two.txt') as f:
     EXAMPLE_PART_TWO = f.read()
 INPUT = aoc.get_input(YEAR, DAY)
 

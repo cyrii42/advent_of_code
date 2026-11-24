@@ -1,17 +1,11 @@
 '''--- Day 10: Hoof It ---'''
 
-from pathlib import Path
-from rich import print
-from pprint import pprint
-from copy import deepcopy
-from typing import NamedTuple, Protocol, Optional
-from enum import Enum
 from dataclasses import dataclass, field
-from string import ascii_letters
-import itertools
-import pandas as pd
-import numpy as np
-from alive_progress import alive_it
+from enum import Enum
+from pathlib import Path
+
+from rich import print
+
 from advent_of_code.constants import DATA_DIR
 
 EXAMPLE = DATA_DIR / '2024_day10_example.txt'
@@ -25,7 +19,7 @@ class Direction(Enum):
     LEFT = 3
     
 @dataclass(frozen=True)
-class Position():
+class Position:
     row_num: int
     col_num: int
     height: int
@@ -39,7 +33,7 @@ class Trailhead(Position):
     ...       
 
 @dataclass
-class MapRow():
+class MapRow:
     row_num: int
     position_list: list[Position]
     total_map_height: int = field(repr=False)
@@ -55,7 +49,7 @@ class MapRow():
             return self.position_list[col_num]
 
 @dataclass
-class Map():
+class Map:
     row_list: list[MapRow]
 
     @property
@@ -113,7 +107,7 @@ class Map():
         return trailhead_score
 
 @dataclass
-class Hiker():
+class Hiker:
     position: Position
     map: Map = field(repr=False)
     summits_found: set[Position] = field(default_factory=set, repr=False)
@@ -154,7 +148,6 @@ class Hiker():
                 self.summits_found.add(position)
             self.position = position
             self.find_trails()
-        return None
 
     def find_trails_part_two(self) -> None:
         next_positions = [self.find_next_position(direction) for direction in Direction]
@@ -166,7 +159,6 @@ class Hiker():
                 self.summits_found_part_two.append(position)
             self.position = position
             self.find_trails_part_two()
-        return None
 
 def create_map_row(line: str, row_num: int, total_map_height: int) -> MapRow:
     position_list = []
@@ -179,8 +171,8 @@ def create_map_row(line: str, row_num: int, total_map_height: int) -> MapRow:
 
 
 def create_map(filename: Path) -> Map:
-    with open(filename, 'r') as f:
-        line_list = [line.strip('\n') for line in f.readlines()]
+    with open(filename) as f:
+        line_list = [line.strip('\n') for line in f]
     row_list = [create_map_row(line, row_num, len(line_list)) for row_num, line in enumerate(line_list)]
     return Map(row_list)
 

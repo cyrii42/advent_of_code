@@ -1,5 +1,5 @@
+from sqlalchemy import Boolean, Column, ForeignKey, Integer, MetaData, Table, Text, UniqueConstraint
 from sqlalchemy.orm import DeclarativeBase
-from sqlalchemy import MetaData, Table, Column, ForeignKey, UniqueConstraint, Text, Integer, Boolean
 
 metadata_obj = MetaData()
 

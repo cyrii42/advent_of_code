@@ -1,24 +1,19 @@
 '''--- Day 8: Resonant Collinearity ---'''
 
-from pathlib import Path
-from rich import print
-from pprint import pprint
-from copy import deepcopy
-from typing import NamedTuple, Protocol
-from enum import Enum
-from dataclasses import dataclass
-from string import ascii_letters
 import itertools
-import pandas as pd
+from dataclasses import dataclass
+from pathlib import Path
+
 import numpy as np
-from alive_progress import alive_it
+from rich import print
+
 from advent_of_code.constants import DATA_DIR
 
 EXAMPLE = DATA_DIR / '2024_day8_example.txt'
 INPUT = DATA_DIR / '2024_day8_input.txt'
 
 @dataclass(frozen=True)
-class Antenna():
+class Antenna:
     char: str
     row_num: int
     col_num: int
@@ -29,7 +24,7 @@ class Antenna():
         
 
 @dataclass(frozen=True)
-class Antinode():
+class Antinode:
     char: str
     row_num: int
     col_num: int
@@ -44,7 +39,7 @@ class Antinode():
         return hash((self.row_num, self.col_num))
 
 @dataclass
-class Map():
+class Map:
     row_list: list[str]
 
     @property
@@ -104,8 +99,8 @@ class Map():
             
 
 def create_map(filename: Path) -> Map:
-    with open(filename, 'r') as f:
-        line_list = [line.strip('\n') for line in f.readlines()]
+    with open(filename) as f:
+        line_list = [line.strip('\n') for line in f]
         
     return Map(line_list)
 

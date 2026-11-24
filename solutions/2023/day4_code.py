@@ -1,9 +1,10 @@
 '''--- Day 4: Scratchcards ---'''
 
-from dataclasses import dataclass, field
 import time
+from dataclasses import dataclass, field
 
-class Card():
+
+class Card:
     def __init__(self, card_num: str, winning_nums: list, held_nums: list):
         self.card_num = int(card_num)
         self.winning_nums = winning_nums
@@ -27,7 +28,7 @@ class Card():
         return card_num_list
   
 @dataclass
-class CardPile():
+class CardPile:
     card_list: list[Card]
     rewards_card_list: list[Card] = field(init=False)
 

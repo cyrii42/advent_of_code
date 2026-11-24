@@ -3,6 +3,7 @@ from pathlib import Path
 
 import advent_of_code.constants as c
 
+
 def test_env_file():
     assert c.env_file
 

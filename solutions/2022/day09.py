@@ -1,13 +1,9 @@
 '''--- Day 9: Rope Bridge ---'''
 
-import math
-from copy import deepcopy
 from dataclasses import dataclass, field
 from enum import Enum
 from pathlib import Path
-from typing import Literal, NamedTuple, Optional, Self
 
-from alive_progress import alive_it
 from rich import print
 
 from advent_of_code.constants import DATA_DIR
@@ -75,9 +71,7 @@ class Tail:
             elif self.head.row == self.row+2:
                 self.row = self.row+1
                 
-        elif self.head.row == self.row+2 and self.head.col == self.col+1:  # upper right
-            ...
-        elif self.head.row == self.row-1 and self.head.col == x:
+        elif (self.head.row == self.row+2 and self.head.col == self.col+1) or (self.head.row == self.row-1 and self.head.col == x):  # upper right
             ...
             
 
@@ -111,7 +105,7 @@ class Tail:
 
 def ingest_data(filename: Path):
     with open(filename) as f:
-        line_list = [line.strip('\n')for line in f.readlines()]
+        line_list = [line.strip('\n')for line in f]
         line_list_split = [line.split() for line in line_list]
         instruction_list = [(Direction(line[0]), int(line[1])) for line in line_list_split]
     return instruction_list
@@ -137,7 +131,7 @@ def part_two(filename: Path):
     ...
 
 def main():
-    print(f"Part One (example):  {part_one(EXAMPLE)}") #
+    print(f"Part One (example):  {part_one(EXAMPLE)}")
     # print(f"Part One (input):  {part_one(INPUT)}") #
     
     # print(f"Part Two (example):  {part_two(EXAMPLE)}") #

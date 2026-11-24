@@ -72,7 +72,7 @@ def part_two():
     for input_string in input_list:
         print(f"Current test string:  {input_string} (length:  {len(input_string)})")
         num_char_list = []
-        for i in range(0, (len(input_string)-1)):   # loop from 0 through one minus the length of input_string
+        for i in range(len(input_string)-1):   # loop from 0 through one minus the length of input_string
             test_char = input_string[i]  # pull the ith character 
             substring = input_string[:(i+1)]   # pull the 0th through ith characters
             # print(f"Forwards test char: {test_char}")
@@ -81,7 +81,7 @@ def part_two():
                 print(f"Found \'{test_char}\' in \'{substring}\'")
                 num_char_list.append(test_char)
                 break
-            elif any(num_string in substring for num_string in num_dict.keys()):
+            elif any(num_string in substring for num_string in num_dict):
                 for key, value in num_dict.items():
                     if key in substring:
                         print(f"Found \'{key}\' in \'{substring}\'")

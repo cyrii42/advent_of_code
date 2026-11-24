@@ -1,14 +1,13 @@
 '''--- Day 6: Wait For It ---'''
 from dataclasses import dataclass, field
 
-
 TEST_RACES_PART_ONE = [(7, 9), (15, 40), (30, 200)]
 INPUT_RACES_PART_ONE = [(40, 233), (82, 1011), (84, 1110), (92, 1487)]
 TEST_RACE_PART_TWO = (71530, 940200)
 INPUT_RACE_PART_TWO = (40828492, 233101111101487)
 
 @dataclass
-class Race():
+class Race:
     total_time: int
     distance_to_beat: int
     ways_to_win: int = field(init=False)

@@ -1,5 +1,6 @@
 import pathlib
 from enum import IntEnum
+
 from rich import print
 
 import advent_of_code as aoc

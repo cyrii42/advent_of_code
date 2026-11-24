@@ -1,6 +1,7 @@
 import itertools
 import operator
 from pathlib import Path
+
 from rich import print
 
 import advent_of_code as aoc

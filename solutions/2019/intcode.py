@@ -1,8 +1,10 @@
 import inspect
+from collections import defaultdict, deque
+from collections.abc import Callable
 from dataclasses import dataclass, field
-from collections import deque, defaultdict
 from enum import Enum
-from typing import Callable, NamedTuple
+from typing import NamedTuple
+
 
 class AwaitingInput(Exception):
     pass

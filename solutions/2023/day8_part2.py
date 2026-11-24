@@ -1,12 +1,12 @@
 '''--- Day 8: Haunted Wasteland ---'''
 
-from pprint import pprint
-from datetime import datetime
-from dataclasses import dataclass, field
 import math
+from dataclasses import dataclass
+from pprint import pprint
+
 
 @dataclass
-class Ghost():
+class Ghost:
     start: str
     maps_dict: dict
     instructions_str: str
@@ -43,7 +43,7 @@ def find_node_ending_in_Z(starting_point: str) -> tuple:
 
 
 def part_two():
-    list_a = [x for x in maps_dict.keys() if x[2] == 'A']
+    list_a = [x for x in maps_dict if x[2] == 'A']
 
     a_to_z_list = []
     for starting_point in list_a:
@@ -54,7 +54,7 @@ def part_two():
 
 
 def show_info():
-    list_a = [x for x in maps_dict.keys() if x[2] == 'A']
+    list_a = [x for x in maps_dict if x[2] == 'A']
 
     line_list_sorted = sorted(line_list[1:], key=lambda x: x[2])
     final_letter_set = sorted(list(set([x[2] for x in line_list[1:]])))  # 20: ['A', 'B', 'C', 'D', 'F', 'G', 'H', 'J', 'K', 'L', 'M', 'N', 'P', 'Q', 'R', 'S', 'T', 'V', 'X', 'Z']

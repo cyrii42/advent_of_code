@@ -1,18 +1,21 @@
 import datetime as dt
 from dataclasses import dataclass, field
-from typing import Optional
 
-import requests
 import humanize
+import requests
 import sqlalchemy as db
 from bs4 import BeautifulSoup
 from loguru import logger
 
 from advent_of_code.constants import AOC_SESSION, SQLITE_URL, TZ
 from advent_of_code.enums import ResponseType
+from advent_of_code.exceptions import (
+    InvalidAnswerLevel,
+    PuzzleAnswerAlreadySubmitted,
+    PuzzleLevelAlreadySolved,
+)
 from advent_of_code.helpers import get_now_string
 from advent_of_code.sql_schema import answers_table
-from advent_of_code.exceptions import InvalidAnswerLevel, PuzzleAnswerAlreadySubmitted, PuzzleLevelAlreadySolved
 
 SQL_ENGINE = db.create_engine(SQLITE_URL)
 
@@ -23,7 +26,7 @@ class PuzzleAnswer:
     day: int
     level: int
     answer: str
-    correct: Optional[bool] = field(default=None)
+    correct: bool | None = field(default=None)
     timestamp: str = field(default_factory=get_now_string)
     timestamp_dt: dt.datetime = field(init=False)
     response_type: ResponseType = field(default=ResponseType.NOT_YET_SUBMITTED)

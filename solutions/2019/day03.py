@@ -1,5 +1,6 @@
+from collections.abc import Callable
 from pathlib import Path
-from typing import Callable, NamedTuple, Any
+from typing import Any, NamedTuple
 
 from rich import print
 

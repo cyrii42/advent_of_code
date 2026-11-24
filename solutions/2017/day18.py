@@ -1,7 +1,7 @@
 import pathlib
 from collections import deque
+from collections.abc import Callable
 from dataclasses import dataclass, field
-from typing import Callable, Optional
 
 from rich import print
 
@@ -33,7 +33,7 @@ class NewOutput(Exception):
 class Instruction:
     name: str
     v1: str|int
-    v2: Optional[str|int] = None
+    v2: str | int | None = None
 
 @dataclass
 class Computer:

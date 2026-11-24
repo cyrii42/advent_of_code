@@ -1,7 +1,7 @@
 import pytest
 
-from advent_of_code.helpers import validate_year_and_day
 from advent_of_code.constants import LATEST_AOC_YEAR
+from advent_of_code.helpers import validate_year_and_day
 
 DUMMY_YEAR = 2015
 DUMMY_DAY = 1

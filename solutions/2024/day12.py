@@ -1,25 +1,19 @@
 '''--- Day 12: Garden Groups ---'''
 
-from pathlib import Path
-from rich import print
-from pprint import pprint
-from copy import deepcopy
-from typing import NamedTuple, Protocol, Optional
-from enum import Enum, IntEnum
 from dataclasses import dataclass, field
-from string import ascii_letters
-import itertools
-import functools
-import pandas as pd
-import numpy as np
+from enum import Enum, IntEnum
+from pathlib import Path
+
 from alive_progress import alive_it
+from rich import print
+
 from advent_of_code.constants import DATA_DIR
 
 EXAMPLE = DATA_DIR / '2024_day12_example.txt'
 INPUT = DATA_DIR / '2024_day12_input.txt'
 
 def ingest_data(filename: Path) -> list[str]:
-    with open(filename, 'r') as f:
+    with open(filename) as f:
         return f.read().split()
 
 class EdgeType(IntEnum):
@@ -33,15 +27,15 @@ class EdgeType(IntEnum):
     SINGLE_POINT_PLOT = 7
 
 @dataclass(frozen=True)
-class Point():
+class Point:
     row_num: int
     col_num: int
     char: str
-    up: Optional[str] = field(default=None)
-    right: Optional[str] = field(default=None)
-    down: Optional[str] = field(default=None)
-    left: Optional[str] = field(default=None)
-    edge_count: Optional[int] = field(default=None)
+    up: str | None = field(default=None)
+    right: str | None = field(default=None)
+    down: str | None = field(default=None)
+    left: str | None = field(default=None)
+    edge_count: int | None = field(default=None)
 
     @property
     def all_neighbor_chars(self) -> list[str | None]:
@@ -88,7 +82,7 @@ class Point():
             return False
         
 @dataclass
-class GardenPlot():
+class GardenPlot:
     points: set[Point]
 
     @property
@@ -136,7 +130,7 @@ class Direction(Enum):
     LEFT = 3
 
 @dataclass
-class MapRow():
+class MapRow:
     point_list: list[Point]
     row_num: int
 
@@ -149,7 +143,7 @@ class MapRow():
 
 
 @dataclass
-class Map():
+class Map:
     row_list: list[MapRow]
     plots_found: list[GardenPlot] = field(default_factory=list, repr=False)
     plots_merged: list[GardenPlot] = field(default_factory=list, repr=False)
@@ -314,7 +308,7 @@ class Map():
     def remove_plot(self, plot_to_remove: GardenPlot) -> None:
         # print(f"Checking: {plot_to_remove.char} ({plot_to_remove.num_points} points) (total price: {plot_to_remove.total_price})")
         if not plot_to_remove in self.plots_found:
-            return None
+            return
         for i, plot in enumerate(self.plots_found):
             if plot == plot_to_remove:
                 # print(f"Removing plot: {plot_to_remove.char} ({plot_to_remove.num_points} points) (total price: {plot_to_remove.total_price})")
@@ -359,8 +353,8 @@ def create_map_row(line: str, row_num: int, total_map_height: int) -> MapRow:
 
 
 def create_map(filename: Path) -> Map:
-    with open(filename, 'r') as f:
-        line_list = [line.strip('\n') for line in f.readlines()]
+    with open(filename) as f:
+        line_list = [line.strip('\n') for line in f]
 
     row_list = [create_map_row(line, row_num, len(line_list)) for row_num, line in enumerate(line_list)]
         

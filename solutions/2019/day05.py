@@ -1,8 +1,9 @@
 from pathlib import Path
+
+from intcode import IntCode, IntCodeReturnType, parse_intcode_program
 from rich import print
 
 import advent_of_code as aoc
-from intcode import IntCode, IntCodeReturnType, parse_intcode_program
 
 CURRENT_FILE = Path(__file__)
 YEAR = int(CURRENT_FILE.parts[-2])

@@ -1,7 +1,6 @@
 '''--- Day 3: Gear Ratios ---'''
 
 import pandas as pd
-
 from day3_input import day3_input_full as input_string
 from day3_input import day3_input_list as input_list
 

@@ -154,9 +154,9 @@ class CollectionArea:
         return output_list
 
     def print_diagram(self):
-        for y in range(0, self.max_y+1):
+        for y in range(self.max_y+1):
             row = ''
-            for x in range(0, self.max_x+1):
+            for x in range(self.max_x+1):
                 pos = Point(x, y)
                 match self.acre_dict[pos]:
                     case AcreType.OPEN:
@@ -198,7 +198,7 @@ def part_two(data: str):
 
     answers = set()
     cycle_steps = []
-    for i in range(0, 10_000):
+    for i in range(10_000):
         collection_area.tick()
         answer = collection_area.num_lumberyards * collection_area.num_trees
         if answer in answers:

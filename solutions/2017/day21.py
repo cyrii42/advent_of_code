@@ -3,7 +3,6 @@ import math
 from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Optional
 
 import numpy as np
 from rich import print
@@ -90,7 +89,7 @@ class ArtGenerator:
         # then stitch the sub-images back together
         self.image = self._merge_enhanced_subimages(enhanced_subimages)
 
-    def _extract_subimages(self, image: Optional[np.ndarray] = None) -> list[np.ndarray]:
+    def _extract_subimages(self, image: np.ndarray | None = None) -> list[np.ndarray]:
         if not image:
             image = self.image
         subimage_size = 2 if image.shape[0] % 2 == 0 else 3

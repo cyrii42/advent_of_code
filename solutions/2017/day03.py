@@ -1,8 +1,9 @@
 from collections import deque
+from collections.abc import Generator
 from dataclasses import dataclass
 from enum import Enum
 from pathlib import Path
-from typing import Generator
+
 from rich import print
 
 import advent_of_code as aoc

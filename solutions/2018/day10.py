@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 from pathlib import Path
 from typing import NamedTuple
+
 from rich import print
 
 import advent_of_code as aoc

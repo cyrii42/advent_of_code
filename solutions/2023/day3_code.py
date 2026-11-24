@@ -1,12 +1,11 @@
 '''--- Day 3: Gear Ratios ---'''
 
 from dataclasses import dataclass, field
-from pprint import pprint
 
 SYMBOL_LIST = ['$', '&', '@', '%', '\n', '+', '*', '-', '/', '#', '=']
 
 @dataclass
-class SchematicNumber():
+class SchematicNumber:
     row_num: int
     num_string: str
     idx_start: int
@@ -68,13 +67,12 @@ class SchematicNumber():
             for i, char in enumerate(row[start_minus_one:end_plus_one], start=start_minus_one):
                 if char == "*":
                     return {'row_num': n, 'index': i}
-        else:
-            return None
+        return None
         
         
         
 @dataclass
-class SchematicAsterisk():
+class SchematicAsterisk:
     row_num: int
     index: int
     schematic_list: list[str] = field(repr=False)
@@ -172,7 +170,7 @@ class SchematicAsterisk():
                     output_list.append(full_num_dict_list[0])
                 else:
                     print(f"\nERROR with 1 num char in Row {row_num}:  '{char_dicts_list[0]['character']}' at Index #{char_dicts_list[0]['index']}")
-                    print(f"Row {self.row_num - 1}:    {self.previous_row}") if self.row_num > 0 else print('')
+                    print(f"Row {self.row_num - 1}:    {self.previous_row}") if self.row_num > 0 else print()
                     print(f"*Row {self.row_num}*:  {self.same_row}")
                     print(f"Row {self.row_num + 1}:    {self.next_row}") if self.row_num < len(self.schematic_list)-1 else print('END')
                     print(full_num_dict_list)
@@ -185,7 +183,7 @@ class SchematicAsterisk():
                     output_list.append(full_num_dict_list[0])
                 else:
                     print(f"\nERROR with 3 num chars in Row {row_num}:  '{char_dicts_list[0]['character']}{char_dicts_list[1]['character']}{char_dicts_list[2]['character']}' at Index #{char_dicts_list[0]['index']}")
-                    print(f"Row {self.row_num - 1}:    {self.previous_row}") if self.row_num > 0 else print('')
+                    print(f"Row {self.row_num - 1}:    {self.previous_row}") if self.row_num > 0 else print()
                     print(f"*Row {self.row_num}*:  {self.same_row}")
                     print(f"Row {self.row_num + 1}:    {self.next_row}") if self.row_num < len(self.schematic_list)-1 else print('END')
                     print(full_num_dict_list)
@@ -200,7 +198,7 @@ class SchematicAsterisk():
                     output_list.append(full_num_dict_list[0])
                 else:
                     print(f"\nERROR with two-digit contiguous num in Row {row_num}:  '{char_dicts_list[0]['character']}{char_dicts_list[1]['character']}' at Index #{char_dicts_list[0]['index']} ")
-                    print(f"Row {self.row_num - 1}:    {self.previous_row}") if self.row_num > 0 else print('')
+                    print(f"Row {self.row_num - 1}:    {self.previous_row}") if self.row_num > 0 else print()
                     print(f"*Row {self.row_num}*:  {self.same_row}")
                     print(f"Row {self.row_num + 1}:    {self.next_row}") if self.row_num < len(self.schematic_list)-1 else print('END')         
                     print(full_num_dict_list)     
@@ -233,11 +231,7 @@ class SchematicAsterisk():
         number_list = []
         for number in numbers_in_adjacent_rows:
             if (number.row_num == input_dict['row_num']):
-                if number.num_string.startswith(input_dict['character'][0]) and (input_dict['index'] == number.idx_start):
-                    number_list.append(number)
-                elif number.num_string.endswith(input_dict['character'][-1]) and (input_dict['index'] == number.idx_end):
-                    number_list.append(number)
-                elif (input_dict['character'] in number.num_string) and (number.idx_start <= input_dict['index']) and (number.idx_end >= input_dict['index']):  # ((abs(input_dict['index'] - number.idx_start) == 1) or (abs(input_dict['index'] - number.idx_end) == 1)):
+                if (number.num_string.startswith(input_dict['character'][0]) and (input_dict['index'] == number.idx_start)) or (number.num_string.endswith(input_dict['character'][-1]) and (input_dict['index'] == number.idx_end)) or ((input_dict['character'] in number.num_string) and (number.idx_start <= input_dict['index']) and (number.idx_end >= input_dict['index'])):
                     number_list.append(number)
                 # print(f"Number: {number.num_int} in Row {number.row_num} at Index #{number.idx_start}")
                 # number_list.append(number)
@@ -247,7 +241,7 @@ class SchematicAsterisk():
         elif len(number_list) == 2:
             # return [x for x in number_list if (x.location_of_adjacent_asterisk['index'] == input_dict['index'])]
             print(f"\nPOTENTIAL ISSUE:  Found TWO numbers for '{input_dict['character']}' in Row {input_dict['row_num']} at Index #{input_dict['index']}:  {[x.num_int for x in number_list]}.")
-            print(f"Row {self.row_num - 1}:    {self.previous_row}") if self.row_num > 0 else print('')
+            print(f"Row {self.row_num - 1}:    {self.previous_row}") if self.row_num > 0 else print()
             print(f"*Row {self.row_num}*:  {self.same_row}")
             print(f"Row {self.row_num + 1}:    {self.next_row}") if self.row_num < len(self.schematic_list)-1 else print('END')       
             return number_list
@@ -281,7 +275,7 @@ class SchematicAsterisk():
         
         
 @dataclass
-class SchematicRow():
+class SchematicRow:
     row_num: int
     row: str = field(repr=False)
     schematic_list: list[str] = field(repr=False)
@@ -327,7 +321,7 @@ class SchematicRow():
                 continue
         return output_list
 
-class Schematic():
+class Schematic:
     def __init__(self, input: str):
         self.input_string = input
         self.row_list = self.input_string.split(sep='\n')
@@ -383,7 +377,7 @@ class Schematic():
 
     def print_adjacent_rows(self) -> None:
         for row in self.row_objects:
-            print(f"\nRow {row.row_num - 1}:    {row.previous_row}") if row.row_num > 0 else print('')
+            print(f"\nRow {row.row_num - 1}:    {row.previous_row}") if row.row_num > 0 else print()
             print(f"*Row {row.row_num}*:  {row.row}")
             print(f"Row {row.row_num + 1}:    {row.next_row}") if row.row_num < len(row.schematic_list)-1 else print('END')\
         

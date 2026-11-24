@@ -57,7 +57,7 @@ def part_one(data: str):
         for start_y in range(MIN_Y, MAX_Y-2):
             sub_grid = [(start_x+delta_x, start_y+delta_y) 
                         for delta_x, delta_y 
-                        in itertools.product(range(0, 3), repeat=2)]
+                        in itertools.product(range(3), repeat=2)]
 
             total_power = 0
             for x, y in sub_grid:
@@ -87,7 +87,7 @@ def part_two(data: str, print_info: bool = False):
             for start_y in range(MIN_Y, MAX_Y-2):
                 sub_grid = ((start_x+delta_x, start_y+delta_y) 
                             for delta_x, delta_y 
-                            in itertools.product(range(0, size), repeat=2)
+                            in itertools.product(range(size), repeat=2)
                             if start_x+delta_x <= MAX_X
                             and start_y+delta_y <= MAX_Y)
 

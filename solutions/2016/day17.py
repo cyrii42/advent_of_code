@@ -47,7 +47,7 @@ def get_hash(s: str):
     return hashlib.md5(s.encode('utf-8')).hexdigest()
 
 @dataclass
-class Room():
+class Room:
     x: int
     y: int
     path: str

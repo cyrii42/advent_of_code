@@ -1,13 +1,13 @@
 '''--- Day 6: Guard Gallivant ---'''
 
-import datetime as dt
-from pathlib import Path
-from rich import print
 from copy import deepcopy
-from typing import NamedTuple, Optional
-from enum import Enum
 from dataclasses import dataclass, field
+from enum import Enum
+from pathlib import Path
+from typing import NamedTuple
+
 from alive_progress import alive_it
+from rich import print
 
 from advent_of_code.constants import DATA_DIR
 
@@ -32,7 +32,7 @@ class Direction(Enum):
     LEFT = 3
 
 @dataclass
-class MapRow():
+class MapRow:
     point_list: list[Point]
     row_num: int
     total_map_height: int
@@ -46,7 +46,7 @@ class MapRow():
 
 
 @dataclass
-class Map():
+class Map:
     row_list: list[MapRow]
 
     @property
@@ -69,7 +69,7 @@ class InfiniteLoop(Exception):
 
     
 @dataclass
-class Guard():
+class Guard:
     point: Point
     map: Map = field(repr=False)
     total_positions: int = field(default=1, repr=False)
@@ -161,8 +161,8 @@ def create_map_row(line: str, row_num: int, total_map_height: int) -> MapRow:
 
 
 def create_map(filename: Path) -> Map:
-    with open(filename, 'r') as f:
-        line_list = [line.strip('\n') for line in f.readlines()]
+    with open(filename) as f:
+        line_list = [line.strip('\n') for line in f]
 
     row_list = [create_map_row(line, row_num, len(line_list)) for row_num, line in enumerate(line_list)]
         

@@ -1,15 +1,20 @@
 from typing import Annotated
 
 import typer
+from bs4 import BeautifulSoup
 from rich import print
 from rich.table import Table
-from bs4 import BeautifulSoup
 
 from advent_of_code.constants import LATEST_AOC_YEAR, SOLUTIONS_DIR
+from advent_of_code.exceptions import (
+    AOCLoginException,
+    ElementNotFound,
+    PuzzleAnswerAlreadySubmitted,
+    PuzzleLevelAlreadySolved,
+    PuzzleNotFound,
+)
 from advent_of_code.local import write_code_template
 from advent_of_code.models import Puzzle
-from advent_of_code.exceptions import (PuzzleNotFound, PuzzleAnswerAlreadySubmitted, 
-                                       PuzzleLevelAlreadySolved, AOCLoginException, ElementNotFound)
 
 app = typer.Typer()
 
@@ -34,7 +39,7 @@ def refresh(year: Annotated[int, typer.Argument(min=2015, max=LATEST_AOC_YEAR)],
         puzzle = Puzzle.from_server(year, day)
     except (AOCLoginException, ElementNotFound):
         print("Refresh failed.")
-        return None
+        return
         
     if puzzle:
         puzzle.update_info_on_db()

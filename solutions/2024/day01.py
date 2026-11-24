@@ -1,11 +1,13 @@
 '''--- Day 1: Historian Hysteria ---'''
 
 from pathlib import Path
+
 from advent_of_code.constants import DATA_DIR
 
+
 def ingest_data(filename: Path) -> list[tuple[int, int]]:
-    with open(filename, 'r') as f:
-        lines = [line.strip('\n').split() for line in f.readlines()]
+    with open(filename) as f:
+        lines = [line.strip('\n').split() for line in f]
         pairs = [(int(line[0]), int(line[1])) for line in lines]
     return pairs
 

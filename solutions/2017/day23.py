@@ -1,7 +1,7 @@
 import pathlib
 from collections import defaultdict, deque
+from collections.abc import Callable
 from dataclasses import dataclass, field
-from typing import Callable, Optional
 
 import sympy
 from alive_progress import alive_it
@@ -33,7 +33,7 @@ class NewOutput(Exception):
 class Instruction:
     name: str
     v1: str|int
-    v2: Optional[str|int] = None
+    v2: str | int | None = None
 
     def __repr__(self) -> str:
         return f"{self.name} {self.v1} {self.v2}"
@@ -366,7 +366,7 @@ def parse_data(data: str) -> list[Instruction]:
 
 def parse_data_part_two() -> list[Instruction]:
     with open(aoc.DATA_DIR / '2017.23_modified_input.txt') as f:
-        line_list = [line for line in f.readlines()]
+        line_list = [line for line in f]
         big_str = ''.join(line for line in line_list)
     return parse_data(big_str)
     

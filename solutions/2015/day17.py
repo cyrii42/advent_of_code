@@ -1,6 +1,8 @@
 import itertools
 from pathlib import Path
+
 from rich import print
+
 import advent_of_code as aoc
 
 CURRENT_FILE = Path(__file__)

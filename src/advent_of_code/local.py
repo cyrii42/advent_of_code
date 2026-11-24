@@ -26,9 +26,9 @@ def write_code_template(year: int, day: int, overwrite: bool = False) -> None:
     print(file)
     if file.exists() and not overwrite:
         logger.error(f"File {file} already exists.")
-        return None
+        return
         
-    with open(CODE_TEMPLATE, 'r') as f:
+    with open(CODE_TEMPLATE) as f:
         template_text = f.read()
     with open(solution_dir / f"day{day:02d}.py", 'w') as f:
         f.write(template_text.removesuffix('\n'))
@@ -46,7 +46,7 @@ def get_puzzle_from_local(year: int, day: int) -> Puzzle:
     if not filepath.exists():
         raise FileNotFoundError(f"File not found: {filepath}")
     
-    with open(filepath, 'r') as f:
+    with open(filepath) as f:
         raw_html = f.read()
 
     soup = BeautifulSoup(raw_html, 'html.parser')
@@ -67,7 +67,7 @@ def get_puzzle_from_local(year: int, day: int) -> Puzzle:
 
     input_filepath = DATA_DIR / str(year) / str(day) / 'input.txt'
     if input_filepath.exists():
-        with open(input_filepath, 'r') as f:
+        with open(input_filepath) as f:
             input_text = f.read()
     else:
         input_text = ''

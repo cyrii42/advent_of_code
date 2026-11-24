@@ -1,30 +1,13 @@
-import functools
-import hashlib
-import itertools
-import json
-import math
-import operator
-import os
-import sys
-import re
-import time
-from collections import defaultdict, deque
-from copy import deepcopy
+from collections import defaultdict
 from dataclasses import dataclass, field
-from enum import Enum, IntEnum, StrEnum
+from enum import IntEnum
 from pathlib import Path
-from string import ascii_letters, ascii_lowercase, ascii_uppercase
-from typing import Callable, Generator, NamedTuple, Optional, Self, Any
+from typing import NamedTuple
 
-import numpy as np
-import pandas as pd
-import polars as pl
-import networkx as nx
-from alive_progress import alive_bar, alive_it
+from intcode import IntCode, IntCodeReturnType, parse_intcode_program
 from rich import print
 
 import advent_of_code as aoc
-from intcode import IntCode, IntCodeReturnType, parse_intcode_program
 
 CURRENT_FILE = Path(__file__)
 YEAR = int(CURRENT_FILE.parts[-2])

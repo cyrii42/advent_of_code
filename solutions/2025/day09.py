@@ -1,25 +1,9 @@
 import functools
-import hashlib
 import itertools
-import json
-import math
-import operator
-import os
-import sys
-import re
-from collections import defaultdict, deque
-from copy import deepcopy
 from dataclasses import dataclass, field
-from enum import Enum, IntEnum, StrEnum
 from pathlib import Path
-from string import ascii_letters, ascii_lowercase, ascii_uppercase
-from typing import Callable, Generator, NamedTuple, Optional, Self, Any
+from typing import NamedTuple
 
-import numpy as np
-import pandas as pd
-import polars as pl
-import networkx as nx
-from alive_progress import alive_bar, alive_it
 from rich import print
 
 import advent_of_code as aoc
@@ -173,11 +157,11 @@ def part_two(data: str):
     red_tile_list = parse_data(data)
     rectangles = generate_rectangles(red_tile_list)
     loop = create_loop(red_tile_list)
-
-    for rectangle in alive_it(rectangles):
+    
+    for rectangle in rectangles:
         if all(validate_point(p, loop) for p in rectangle.points):
             print(rectangle.area)
-            # return rectangle.area
+            return rectangle.area
 
     # max_area = 0
     # for rectangle in rectangles:

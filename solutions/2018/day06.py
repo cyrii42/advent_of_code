@@ -1,6 +1,7 @@
 from enum import IntEnum
 from pathlib import Path
 from typing import NamedTuple
+
 from rich import print
 
 import advent_of_code as aoc
@@ -66,7 +67,7 @@ def find_closest_coordinate(point: Point,
                             coordinate_distance_dict: dict[Coordinate, dict[Point, int]]
                             ) -> Coordinate | None:
     distance_dict = {c: coordinate_distance_dict[c][point] 
-                     for c in coordinate_distance_dict.keys()}
+                     for c in coordinate_distance_dict}
     closest_distance = min(v for v in distance_dict.values())
     if len([v for v in distance_dict.values() if v == closest_distance]) > 1:
         return None
@@ -77,7 +78,7 @@ def find_closest_coordinate(point: Point,
 
 def create_closest_coordinate_dict(c_distance_dict: dict[Coordinate, dict[Point, int]]
                                   ) -> dict[Point, Coordinate|None]:
-    coordinate_list = [c for c in c_distance_dict.keys()]
+    coordinate_list = [c for c in c_distance_dict]
     max_row, max_col = get_grid_dimensions(coordinate_list)
 
     output_dict = {}

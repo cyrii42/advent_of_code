@@ -1,9 +1,11 @@
 '''--- Day 4: Ceres Search ---'''
 
 import re
-import pandas as pd
-import numpy as np
 from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
 from advent_of_code.constants import DATA_DIR
 
 EXAMPLE = DATA_DIR / '2024_day4_example.txt'
@@ -16,8 +18,8 @@ REGEX_PART_ONE = r'(?=(?P<forward>XMAS)|(?P<backward>SAMX))'
 REGEX_PART_TWO = r'M.S.A.M.S|S.M.A.S.M|M.M.A.S.S|S.S.A.M.M'
 
 def ingest_data(filename: Path) -> list[str]:
-    with open(filename, 'r') as f:
-        line_list = [line.strip('\n') for line in f.readlines()]
+    with open(filename) as f:
+        line_list = [line.strip('\n') for line in f]
         
     return line_list
 

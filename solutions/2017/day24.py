@@ -1,24 +1,8 @@
-import functools
-import hashlib
-import itertools
-import json
-import math
-import operator
-import os
-import re
-import sys
-from collections import defaultdict, deque
-from copy import deepcopy
-from dataclasses import dataclass, field
-from enum import Enum, IntEnum, StrEnum
+from collections import defaultdict
+from dataclasses import dataclass
 from pathlib import Path
-from string import ascii_letters, ascii_lowercase, ascii_uppercase
-from typing import Callable, Generator, NamedTuple, Optional, Self
+from typing import NamedTuple
 
-import numpy as np
-import pandas as pd
-import polars as pl
-from alive_progress import alive_bar, alive_it
 from rich import print
 
 import advent_of_code as aoc
@@ -80,8 +64,8 @@ class Component(NamedTuple):
 
 def find_strongest_bridge(graph: dict[Component, list[Component]],
                           parent: Component,
-                          visited: Optional[list[Component]] = None,
-                          used_ports: Optional[list[Port]] = None
+                          visited: list[Component] | None = None,
+                          used_ports: list[Port] | None = None
                           ) -> list[Component]:
     if visited is None:
         visited = [parent]

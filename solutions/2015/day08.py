@@ -13,10 +13,10 @@ INPUT = aoc.get_input(YEAR, DAY)
 DESCRIPTION = aoc.get_description(YEAR, DAY)
 
 def part_one_example():
-    with open(aoc.DATA_DIR / '2015.08_examples.txt', 'r') as f:
+    with open(aoc.DATA_DIR / '2015.08_examples.txt') as f:
         total_code_len = 0
         total_string_len = 0
-        for s in f.readlines():
+        for s in f:
             s = s.strip('\n')
             code_len = len(s)
             total_code_len += code_len
@@ -31,8 +31,8 @@ def part_one_example():
 def part_two_example():
     total_code_len = 0
     total_escape_len = 0
-    with open(aoc.DATA_DIR / '2015.08_examples.txt', 'r') as f:
-        for s in f.readlines():
+    with open(aoc.DATA_DIR / '2015.08_examples.txt') as f:
+        for s in f:
             s = s.strip('\n')
             code_len = len(s)
             total_code_len += code_len
@@ -49,10 +49,10 @@ def parse_data(data: str):
     return line_list
     
 def part_one():
-    with open(aoc.DATA_DIR / '2015.08_input.txt', 'r') as f:
+    with open(aoc.DATA_DIR / '2015.08_input.txt') as f:
         total_code_len = 0
         total_string_len = 0
-        for s in f.readlines():
+        for s in f:
             s = s.strip('\n')
             code_len = len(s)
             total_code_len += code_len
@@ -67,8 +67,8 @@ def part_one():
 def part_two():
     total_code_len = 0
     total_escape_len = 0
-    with open(aoc.DATA_DIR / '2015.08_input.txt', 'r') as f:
-        for s in f.readlines():
+    with open(aoc.DATA_DIR / '2015.08_input.txt') as f:
+        for s in f:
             s = s.strip('\n')
             code_len = len(s)
             total_code_len += code_len

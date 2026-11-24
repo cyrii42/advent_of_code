@@ -13,8 +13,8 @@ UNKNOWN_PATTERN = r"\?+"
 REGEX_PART_ONE = OPERATIONAL_PATTERN + '|' + DAMAGED_PATTERN + '|' + UNKNOWN_PATTERN
 
 def ingest_data(filename: Path) -> list[tuple[str, str]]:
-    with open(filename, 'r') as f:
-        pair_list = [(pair[0], pair[1]) for pair in [x.split() for x in f.readlines()]]
+    with open(filename) as f:
+        pair_list = [(pair[0], pair[1]) for pair in [x.split() for x in f]]
     return pair_list
 
 def count_possibilities(pair: tuple[str, str]) -> int:  

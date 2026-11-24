@@ -1,6 +1,7 @@
 import pathlib
+from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Callable, NamedTuple, Optional
+from typing import NamedTuple
 
 from rich import print
 
@@ -22,8 +23,8 @@ def dummy_func():
 
 class Instruction(NamedTuple):
     name: str
-    reg: Optional[str] = ''
-    offset: Optional[int] = 0
+    reg: str | None = ''
+    offset: int | None = 0
 
 @dataclass
 class Computer:

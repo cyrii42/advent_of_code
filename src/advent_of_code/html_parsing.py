@@ -3,6 +3,7 @@ from bs4 import BeautifulSoup
 from advent_of_code.constants import PART_ONE_SOLVED_TEXT, PART_TWO_SOLVED_TEXT
 from advent_of_code.exceptions import ElementNotFound
 
+
 def get_puzzle_title_from_soup(soup: BeautifulSoup) -> str:
     title = soup.find('h2')
 

@@ -1,23 +1,23 @@
 '''--- Day 7: No Space Left On Device ---'''
 
-from pathlib import Path
-from rich import print
-from copy import deepcopy
 from dataclasses import dataclass, field
-from typing import NamedTuple, Optional
-from alive_progress import alive_it
+from pathlib import Path
+from typing import Optional
+
+from rich import print
+
 from advent_of_code.constants import DATA_DIR
 
 EXAMPLE = DATA_DIR / '2022_day7_example.txt'
 INPUT = DATA_DIR / '2022_day7_input.txt'
 
 @dataclass
-class File():
+class File:
     name: str
     size: int
 
 @dataclass
-class Directory():
+class Directory:
     name: str
     level: int
     parent: Optional['Directory'] = field(default=None, repr=False)
@@ -39,7 +39,7 @@ class Directory():
             return sum(file.size for file in self.files) + sum(dir.total_size for dir in self.children)
 
 @dataclass
-class Filesystem():
+class Filesystem:
     terminal_output: list[str]
     dir_list: list[Directory]
 
@@ -106,8 +106,8 @@ class Filesystem():
                 
 
 def ingest_data(filename: Path) -> list[str]:
-    with open(filename, 'r') as f:
-        line_list = [line.strip('\n') for line in f.readlines()]
+    with open(filename) as f:
+        line_list = [line.strip('\n') for line in f]
         
     return line_list
 
@@ -167,7 +167,7 @@ def part_two(filename: Path):
 
 def main():
     print(f"Part One (example):  {part_one(EXAMPLE)}") # 95437
-    print(f"Part One (input):  {part_one(INPUT)}") # 
+    print(f"Part One (input):  {part_one(INPUT)}")
     # print()
     # print(f"Part Two (example):  {part_two(EXAMPLE)}") #
     # print(f"Part Two (input):  {part_two(INPUT)}") # 

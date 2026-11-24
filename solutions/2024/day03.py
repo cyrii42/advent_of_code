@@ -2,6 +2,7 @@
 
 import re
 from pathlib import Path
+
 from advent_of_code.constants import DATA_DIR
 
 EXAMPLE_PART_ONE = DATA_DIR / '2024_day3_example.txt'
@@ -16,7 +17,7 @@ DONT_PATTERN = r"(?P<dont>don't\(\))"
 REGEX_PART_TWO = MUL_PATTERN + '|' + DO_PATTERN + '|' + DONT_PATTERN
 
 def ingest_data(filename: Path) -> str:
-    with open(filename, 'r') as f:
+    with open(filename) as f:
         text = f.read()
     return text
 

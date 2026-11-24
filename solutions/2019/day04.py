@@ -1,5 +1,7 @@
+from collections.abc import Callable
 from pathlib import Path
-from typing import Callable, Any
+from typing import Any
+
 from rich import print
 
 import advent_of_code as aoc

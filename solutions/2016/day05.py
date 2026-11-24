@@ -33,7 +33,7 @@ def part_two(door_id: str):
     i = 0
     while len(d) < 8:
         hash = get_hash(f"{door_id}{i}")
-        if validate_hash(hash) and int(hash[5]) not in d.keys():
+        if validate_hash(hash) and int(hash[5]) not in d:
             key = int(hash[5])
             d[key] = hash[6]
         i += 1

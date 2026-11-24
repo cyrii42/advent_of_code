@@ -2,14 +2,12 @@
 
 from dataclasses import dataclass, field
 from datetime import datetime
-from pprint import pprint
 
-from day5_data_ingestion import (process_maps, process_seeds,
-                                 process_test_maps, process_test_seeds)
+from day5_data_ingestion import process_maps, process_seeds
 
 
 @dataclass
-class MapRow():
+class MapRow:
     destination_range_start: int = field(repr=False)
     source_range_start: int = field(repr=False)
     range_length: int = field(repr=False)
@@ -42,7 +40,7 @@ class MapRow():
 
     
 @dataclass
-class Map():
+class Map:
     source_type: str
     destination_type: str
     rows: list[MapRow] = field(repr=False)
@@ -92,7 +90,7 @@ class Map():
         
 
 @dataclass
-class Seed():
+class Seed:
     seed_num: int
     maps_list: list[Map] = field(repr=False)
 
@@ -129,7 +127,7 @@ class Seed():
 
     
 @dataclass
-class SeedGroup():
+class SeedGroup:
     seed_range_start: int = field(repr=False)
     seed_range_length: int = field(repr=False)
     maps_list: list[Map] = field(repr=False)
@@ -213,7 +211,7 @@ def create_full_seed_range(seed_groups_list: list[SeedGroup]) -> None:
 def create_seed_groups(raw_seeds_list: list[int], maps_list: list[Map]) -> list[SeedGroup]:
     range_start_nums = [n for i, n in enumerate(raw_seeds_list) if (i % 2 == 0)]
     range_length_nums = [n for i, n in enumerate(raw_seeds_list) if (i % 2 != 0)]
-    seed_group_list = [SeedGroup(range_start_nums[i], range_length_nums[i], maps_list) for i, x in enumerate(range_start_nums)]
+    seed_group_list = [SeedGroup(x, range_length_nums[i], maps_list) for i, x in enumerate(range_start_nums)]
     print(f"\n# of Seed Groups in Part 2:  {len(seed_group_list)}")
     return seed_group_list
 
@@ -250,7 +248,7 @@ def print_sorted_maps(maps_list: list[Map]) -> None:
 def find_answer_for_part_two_brute_force(raw_seeds_list: list[int], maps_list: list[Map]) -> int:
     range_start_nums = [n for i, n in enumerate(raw_seeds_list) if (i % 2 == 0)]
     range_length_nums = [n for i, n in enumerate(raw_seeds_list) if (i % 2 != 0)]
-    seed_num_pairs = [(range_start_nums[i], range_length_nums[i]) for i, x in enumerate(range_start_nums)]
+    seed_num_pairs = [(x, range_length_nums[i]) for i, x in enumerate(range_start_nums)]
     
     # Find total number of seeds and print to console
     total_seeds_num = 0

@@ -1,5 +1,6 @@
 from dataclasses import dataclass, field
 from pathlib import Path
+
 from rich import print
 
 import advent_of_code as aoc

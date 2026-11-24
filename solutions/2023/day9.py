@@ -1,6 +1,6 @@
 '''--- Day 9: Mirage Maintenance ---'''
 
-class ValueHistory():
+class ValueHistory:
     def __init__(self, input_str: str):
         self.input_str = input_str
         self.history_line_one = [int(x) for x in self.input_str.split()]

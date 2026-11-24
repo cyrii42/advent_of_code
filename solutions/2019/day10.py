@@ -1,7 +1,9 @@
 import functools
 import math
+from collections.abc import Callable
 from pathlib import Path
-from typing import Callable, NamedTuple
+from typing import NamedTuple
+
 from rich import print
 
 import advent_of_code as aoc
@@ -121,7 +123,7 @@ def part_two(data: str):
 def run_tests(tests: list[tuple[Path, int]], fn: Callable):
     for i, example in enumerate(tests, start=1):
         filepath, answer = example
-        with open(filepath, 'r') as f:
+        with open(filepath) as f:
             data = f.read()
         test_answer = fn(data)
         print(f"Test #{i}: {test_answer == answer}",

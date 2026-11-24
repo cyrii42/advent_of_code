@@ -2,6 +2,7 @@ import itertools
 import math
 from pathlib import Path
 from typing import NamedTuple
+
 import networkx as nx
 from rich import print
 

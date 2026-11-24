@@ -30,9 +30,9 @@ def create_prereq_graph(pair_list: list[tuple[str, str]]
 def find_correct_order(order_graph: dict[str, set[str]], 
                        prereq_graph: dict[str, set[str]]
                        ) -> str:
-    start = sorted(p for p in order_graph.keys() 
-                   if p not in prereq_graph.keys())[0]
-    all_nodes = {n for n in order_graph.keys()} | {n for n in prereq_graph.keys()}
+    start = sorted(p for p in order_graph 
+                   if p not in prereq_graph)[0]
+    all_nodes = {n for n in order_graph} | {n for n in prereq_graph}
     visited = [start]
 
     while True:
@@ -136,7 +136,7 @@ def count_required_steps(order_graph: dict[str, set[str]],
     to its letter: A=1, B=2, C=3, and so on. So, step A takes 60+1=61 seconds, 
     while step Z takes 60+26=86 seconds. No time is required between steps. '''
 
-    all_nodes = {n for n in order_graph.keys()} | {n for n in prereq_graph.keys()}
+    all_nodes = {n for n in order_graph} | {n for n in prereq_graph}
     visited = []
 
     elf_group = ElfGroup(example=example)

@@ -17,7 +17,7 @@ class HandType(IntEnum):
     HIGH_CARD = 0
 
 @dataclass
-class Hand():
+class Hand:
     card_str: str
     bid: int
     hand_type: HandType = field(init=False)
@@ -86,7 +86,7 @@ class Hand():
             
         
 @dataclass
-class HandGroup():
+class HandGroup:
     hand_list: list[Hand]
     hand_list_sorted: list[Hand] = field(init=False, repr=False)
 

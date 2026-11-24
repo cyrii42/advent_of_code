@@ -3,6 +3,7 @@ import itertools
 import math
 import operator
 import pathlib
+
 from rich import print
 
 import advent_of_code as aoc

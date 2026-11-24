@@ -1,10 +1,12 @@
 '''--- Day 7: Bridge Repair ---'''
 
-from pathlib import Path
-from rich import print
-from copy import deepcopy
 import itertools
+from copy import deepcopy
+from pathlib import Path
+
 from alive_progress import alive_it
+from rich import print
+
 from advent_of_code.constants import DATA_DIR
 
 EXAMPLE = DATA_DIR / '2024_day7_example.txt'
@@ -14,8 +16,8 @@ OPERATORS_PART_ONE = ['+', '*']
 OPERATORS_PART_TWO = ['+', '*', '||']
 
 def ingest_data(filename: Path) -> list[tuple[int, list[int]]]:
-    with open(filename, 'r') as f:
-        line_list = [line.strip('\n').split(':') for line in f.readlines()]
+    with open(filename) as f:
+        line_list = [line.strip('\n').split(':') for line in f]
         output_list = [(int(test_value), [int(x) for x in numbers.split()]) for test_value, numbers in line_list]
         
     return output_list

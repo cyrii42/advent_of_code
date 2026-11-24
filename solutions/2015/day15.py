@@ -4,6 +4,7 @@ import operator
 from dataclasses import dataclass
 from enum import Enum
 from pathlib import Path
+
 from rich import print
 
 import advent_of_code as aoc
@@ -27,7 +28,7 @@ class Characteristic(Enum):
     CALORIES = 4
 
 @dataclass
-class Ingredient():
+class Ingredient:
     name: str
     capacity: int
     durability: int

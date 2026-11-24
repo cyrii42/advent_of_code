@@ -20,7 +20,7 @@ def get_scanner_position(t: int, layer_range: int) -> int:
 
 def simulate_run(layer_dict: dict[int, int], delay: int = 0) -> int:
     depth = 0
-    max_depth = max(depth for depth in layer_dict.keys())
+    max_depth = max(depth for depth in layer_dict)
 
     total_severity = 0
     while depth <= max_depth:

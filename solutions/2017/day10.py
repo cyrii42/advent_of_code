@@ -1,5 +1,4 @@
 from pathlib import Path
-from typing import Optional
 
 from rich import print
 
@@ -23,7 +22,7 @@ PART_TWO_TESTS = [
 ]
 
 def create_knot_hash(input_lengths: list[int], 
-                     start_list: Optional[list[int]] = None,
+                     start_list: list[int] | None = None,
                      current_position: int = 0,
                      skip_size: int = 0):
     if not start_list:

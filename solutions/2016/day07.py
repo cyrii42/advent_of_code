@@ -13,8 +13,8 @@ EXAMPLE_PART_TWO = aoc.DATA_DIR / '2016.07_examples_part_two.txt'
 INPUT = aoc.DATA_DIR / '2016.07_input.txt'
 
 def parse_data(data_file: pathlib.Path):
-    with open(data_file, 'r') as f:
-        line_list = [line.strip('\n') for line in f.readlines()]
+    with open(data_file) as f:
+        line_list = [line.strip('\n') for line in f]
     return line_list
 
 def is_abba(seq: str) -> bool:

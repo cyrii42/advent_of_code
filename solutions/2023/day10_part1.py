@@ -25,7 +25,7 @@ class Direction(Enum):
     NORTH_WEST = 'NW'
 
 @dataclass
-class MapChar():
+class MapChar:
     row_num: int
     index: int
     char: Pipe #= field(repr=False)
@@ -79,7 +79,7 @@ class MapChar():
             self.connection_2 = conn_list[1]
 
 @dataclass
-class Map():
+class Map:
     char_list: list[MapChar] = field(repr=False)
     starting_point: MapChar = field(init=False)
     steps_to_farthest_point: int = field(init=False)
@@ -94,9 +94,7 @@ class Map():
         steps = 0
         while True:
             print(f"Trying {current_pipe}...")
-            if steps == 0:
-                next_pipe = self.get_mapchar_from_direction(current_pipe, current_pipe.connection_1)
-            elif self.get_mapchar_from_direction(current_pipe, current_pipe.connection_1) != previous_pipe:
+            if steps == 0 or self.get_mapchar_from_direction(current_pipe, current_pipe.connection_1) != previous_pipe:
                 next_pipe = self.get_mapchar_from_direction(current_pipe, current_pipe.connection_1)
             else:
                 next_pipe = self.get_mapchar_from_direction(current_pipe, current_pipe.connection_2)
@@ -136,25 +134,25 @@ def create_map() -> Map:
             map_char_list.append(
                 [MapChar(row_num, i, Pipe(char), 
                         None,                                                       # north
-                        Pipe(line_list[row_num][i+1]) if i < len(row)-1 else None,    # east
+                        Pipe(row[i+1]) if i < len(row)-1 else None,    # east
                         Pipe(line_list[row_num+1][i]),                              # south
-                        Pipe(line_list[row_num][i-1]),                              # west
+                        Pipe(row[i-1]),                              # west
                     ) for (i, char) in enumerate(row)])
         elif row_num >= len(line_list)-1:
             map_char_list.append(
                 [MapChar(row_num, i, Pipe(char), 
                         Pipe(line_list[row_num-1][i]),                              # north
-                        Pipe(line_list[row_num][i+1]) if i < len(row)-1 else None,    # east
+                        Pipe(row[i+1]) if i < len(row)-1 else None,    # east
                         None,                                                       # south
-                        Pipe(line_list[row_num][i-1]),                              # west
+                        Pipe(row[i-1]),                              # west
                     ) for (i, char) in enumerate(row)])
         else:
             map_char_list.append(
                 [MapChar(row_num, i, Pipe(char), 
                         Pipe(line_list[row_num-1][i]),                              # north
-                        Pipe(line_list[row_num][i+1]) if i < len(row)-1 else None,    # east
+                        Pipe(row[i+1]) if i < len(row)-1 else None,    # east
                         Pipe(line_list[row_num+1][i]),                              # south
-                        Pipe(line_list[row_num][i-1]),                              # west
+                        Pipe(row[i-1]),                              # west
                     ) for (i, char) in enumerate(row)])
             
     return Map([char for row in map_char_list for char in row])
@@ -162,7 +160,6 @@ def create_map() -> Map:
 
 class ConnectionNumError(Exception):
     ''' To be raised when a `MapChar` has less or more than 2 connections.'''
-    pass
 
 if __name__ == '__main__':
     main()

@@ -1,19 +1,12 @@
 '''--- Day 15: Warehouse Woes ---'''
 
-import math
-from pathlib import Path
-from rich import print
-from pprint import pprint
-from copy import deepcopy
-from typing import NamedTuple, Protocol, Optional
-from enum import Enum, IntEnum
 from dataclasses import dataclass, field
-from string import ascii_letters
-import itertools
-import functools
-import pandas as pd
-import numpy as np
-from alive_progress import alive_it
+from enum import Enum
+from pathlib import Path
+from typing import NamedTuple
+
+from rich import print
+
 from advent_of_code.constants import DATA_DIR
 
 EXAMPLE = DATA_DIR / '2024_day15_example.txt'
@@ -37,7 +30,7 @@ class Direction(Enum):
     LEFT = '<'
 
 @dataclass
-class MapRow():
+class MapRow:
     point_list: list[Point]
     row_num: int
     total_map_height: int
@@ -51,7 +44,7 @@ class MapRow():
 
 
 @dataclass
-class Map():
+class Map:
     row_list: list[MapRow]
 
     @property
@@ -79,7 +72,7 @@ class Map():
         self.row_list[row_num].point_list[col_num] = new_point
 
 @dataclass
-class Robot():
+class Robot:
     point: Point
     map: Map = field(repr=False)
     moves_str: str = field(repr=False)
@@ -88,7 +81,7 @@ class Robot():
     def make_next_move(self) -> None:
         if self.moves_count == len(self.moves_str):
             print('Done!')
-            return None
+            return
         
         current_row = self.point.row
         current_col = self.point.col
@@ -139,8 +132,8 @@ class Robot():
 
 
 def ingest_data(filename: Path) -> tuple[Map, str]:
-    with open(filename, 'r') as f:
-        line_list = [line.strip('\n') for line in f.readlines()]
+    with open(filename) as f:
+        line_list = [line.strip('\n') for line in f]
 
     map_lines = [line for line in line_list if line.startswith('#')]
     move_lines = [line for line in line_list if line != '' and not line.startswith('#')]

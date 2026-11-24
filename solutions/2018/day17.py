@@ -193,7 +193,7 @@ class GroundwaterModel:
             print(row)
    
 def create_graph(pos_dict: dict[Position, NodeType]) -> dict[Node, list[Node]]:
-    clay_positions = [p for p in pos_dict.keys()]
+    clay_positions = [p for p in pos_dict]
     min_y = min(pos.y for pos in clay_positions)
     max_y = max(pos.y for pos in clay_positions)
     output_dict = {}

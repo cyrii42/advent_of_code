@@ -1,15 +1,16 @@
 '''--- Day 2: Rock Paper Scissors ---'''
 
-from pathlib import Path
 from enum import IntEnum
+from pathlib import Path
+
 from advent_of_code.constants import DATA_DIR
 
 EXAMPLE = DATA_DIR / '2022_day2_example.txt'
 INPUT = DATA_DIR / '2022_day2_input.txt'
 
 def ingest_data(filename: Path) -> list[list[str]]:
-    with open(filename, 'r') as f:
-        line_list = [line.strip('\n').split() for line in f.readlines()]
+    with open(filename) as f:
+        line_list = [line.strip('\n').split() for line in f]
     return line_list
                 
 class Hand(IntEnum):
@@ -111,10 +112,10 @@ def part_two(filename: Path) -> int:
 
 def main():
     print(f"Part One (example):  {part_one(EXAMPLE)}") # should be 15
-    print(f"Part One (input):  {part_one(INPUT)}") # 
+    print(f"Part One (input):  {part_one(INPUT)}")
     print()
     print(f"Part Two (example):  {part_two(EXAMPLE)}") # should be 12
-    print(f"Part Two (input):  {part_two(INPUT)}") # 
+    print(f"Part Two (input):  {part_two(INPUT)}")
 
 if __name__ == '__main__':
     main()

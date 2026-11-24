@@ -1,16 +1,18 @@
 '''--- Day 3: Rucksack Reorganization ---'''
 
-from pathlib import Path
-from rich import print
 import string
+from pathlib import Path
+
+from rich import print
+
 from advent_of_code.constants import DATA_DIR
 
 EXAMPLE = DATA_DIR / '2022_day3_example.txt'
 INPUT = DATA_DIR / '2022_day3_input.txt'
 
 def ingest_data(filename: Path) -> list[str]:
-    with open(filename, 'r') as f:
-        line_list = [line.strip('\n') for line in f.readlines()]
+    with open(filename) as f:
+        line_list = [line.strip('\n') for line in f]
     return line_list
 
 def split_rucksacks(line_list: list[str]) -> list[tuple[str, str]]:
@@ -67,10 +69,10 @@ def part_two(filename: Path) -> int:
 
 def main():
     print(f"Part One (example):  {part_one(EXAMPLE)}") # should be 157
-    print(f"Part One (input):  {part_one(INPUT)}") # 
+    print(f"Part One (input):  {part_one(INPUT)}")
     print()
     print(f"Part Two (example):  {part_two(EXAMPLE)}") # should be 70
-    print(f"Part Two (input):  {part_two(INPUT)}") # 
+    print(f"Part Two (input):  {part_two(INPUT)}")
 
 if __name__ == '__main__':
     main()

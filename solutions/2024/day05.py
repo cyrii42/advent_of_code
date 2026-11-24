@@ -1,14 +1,15 @@
 '''--- Day 5: Print Queue ---'''
 
 from pathlib import Path
+
 from advent_of_code.constants import DATA_DIR
 
 EXAMPLE = DATA_DIR / '2024_day5_example.txt'
 INPUT = DATA_DIR / '2024_day5_input.txt'
                 
 def get_ordering_rules(filename: Path) -> list[tuple[int, int]]:
-    with open(filename, 'r') as f:
-        line_list = [line.strip('\n') for line in f.readlines()]
+    with open(filename) as f:
+        line_list = [line.strip('\n') for line in f]
         ordering_rules = [line for line in line_list if '|' in line]
         ordering_rules = [line.split('|') for line in ordering_rules]
         ordering_rules = [(int(x), int(y)) for x, y in ordering_rules]      
@@ -17,8 +18,8 @@ def get_ordering_rules(filename: Path) -> list[tuple[int, int]]:
 
 
 def get_page_updates(filename: Path) -> list[list[int]]:
-    with open(filename, 'r') as f:
-        line_list = [line.strip('\n') for line in f.readlines()]
+    with open(filename) as f:
+        line_list = [line.strip('\n') for line in f]
         page_updates = [line for line in line_list if '|' not in line and line != '']
         page_updates = [line.split(',') for line in page_updates]
         page_updates = [list(map(int, num_strings)) for num_strings in page_updates]

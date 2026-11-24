@@ -1,8 +1,9 @@
-from loguru import logger
-from pathlib import Path
-from advent_of_code.constants import LOGS_DIR
 import sys
-import os
+
+from loguru import logger
+
+from advent_of_code.constants import LOGS_DIR
+
 
 def setup_logging():
     logger.remove()

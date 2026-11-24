@@ -1,19 +1,19 @@
 '''--- Day 5: Supply Stacks ---'''
 
-from pathlib import Path
-from rich import print
-from copy import deepcopy
 from dataclasses import dataclass
+from pathlib import Path
 from typing import NamedTuple
-from alive_progress import alive_it
+
+from rich import print
+
 from advent_of_code.constants import DATA_DIR
 
 EXAMPLE = DATA_DIR / '2022_day5_example.txt'
 INPUT = DATA_DIR / '2022_day5_input.txt'
 
 def ingest_data(filename: Path) -> list[str]:
-    with open(filename, 'r') as f:
-        line_list = [line.strip('\n') for line in f.readlines()]
+    with open(filename) as f:
+        line_list = [line.strip('\n') for line in f]
         
     return line_list
 
@@ -25,7 +25,7 @@ def process_drawing(line_list: list[str]) -> list[list[str]]:
     stack_list_by_row = []
     for row in stack_row_list:
         inner_list = []
-        for x in range(0, num_stacks):
+        for x in range(num_stacks):
             inner_list.append(row[1 + x*4])
         stack_list_by_row.append(inner_list)
 
@@ -36,7 +36,7 @@ def process_drawing(line_list: list[str]) -> list[list[str]]:
     return output_list
 
 @dataclass
-class Stack():
+class Stack:
     num: int
     contents: list[str]
 
@@ -113,10 +113,10 @@ def part_two(filename: Path) -> str:
 
 def main():
     print(f"Part One (example):  {part_one(EXAMPLE)}") # CMZ
-    print(f"Part One (input):  {part_one(INPUT)}") # 
+    print(f"Part One (input):  {part_one(INPUT)}")
     print()
     print(f"Part Two (example):  {part_two(EXAMPLE)}") # MCD
-    print(f"Part Two (input):  {part_two(INPUT)}") # 
+    print(f"Part Two (input):  {part_two(INPUT)}")
 
 if __name__ == '__main__':
     main()

@@ -1,19 +1,10 @@
 '''--- Day 18: RAM Run ---'''
 
-import functools
-import itertools
-import math
-from copy import deepcopy
 from dataclasses import dataclass, field
-from enum import Enum, IntEnum
+from enum import Enum
 from pathlib import Path
-from pprint import pprint
-from string import ascii_letters
-from typing import Callable, NamedTuple, Optional, Protocol
+from typing import NamedTuple
 
-import numpy as np
-import pandas as pd
-from alive_progress import alive_it
 from rich import print
 
 from advent_of_code.constants import DATA_DIR
@@ -88,8 +79,8 @@ class Grid:
     
 
 def read_input(filename: Path) -> list[Point]:
-    with open(filename, 'r') as f:
-        line_list = [line.strip('\n') for line in f.readlines()]
+    with open(filename) as f:
+        line_list = [line.strip('\n') for line in f]
 
     output_list = []
     for line in line_list:

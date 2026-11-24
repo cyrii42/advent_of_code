@@ -4,8 +4,8 @@ import requests
 from loguru import logger
 
 from advent_of_code.constants import AOC_SESSION, DATA_DIR, LATEST_AOC_YEAR
-from advent_of_code.helpers import validate_year_and_day
 from advent_of_code.exceptions import AOCLoginException
+from advent_of_code.helpers import validate_year_and_day
 
 USER_AGENT_STRING = "github.com/cyrii42/advent_of_code by zvaughan@gmail.com"
 

@@ -1,5 +1,4 @@
 from pathlib import Path
-from typing import Optional
 
 from rich import print
 
@@ -24,7 +23,7 @@ def parse_data(data: str) -> dict[int, list[int]]:
 
 def find_reachable_nodes(graph: dict[int, list[int]], 
                          parent: int = 0,
-                         visited: Optional[set[int]] = None) -> set[int]:   
+                         visited: set[int] | None = None) -> set[int]:   
     if visited is None:
         visited = set()
         
@@ -38,7 +37,7 @@ def find_reachable_nodes(graph: dict[int, list[int]],
 def count_groups(graph: dict[int, list[int]]) -> int:
     visited = set()
     num_groups = 0
-    for node in graph.keys():
+    for node in graph:
         if node not in visited:
             reachable_nodes = find_reachable_nodes(graph, node)
             visited.update(reachable_nodes)

@@ -1,6 +1,6 @@
 import pathlib
+from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Callable, Optional
 
 from rich import print
 
@@ -27,7 +27,7 @@ def dummy_func():
 class Instruction:
     name: str
     v1: str|int
-    v2: Optional[str|int] = None
+    v2: str | int | None = None
 
     @property
     def is_valid(self) -> bool:

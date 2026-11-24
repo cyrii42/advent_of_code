@@ -1,6 +1,6 @@
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Optional
+
 from rich import print
 
 import advent_of_code as aoc
@@ -16,8 +16,8 @@ INPUT = aoc.get_input(YEAR, DAY)
 class Program:
     name: str
     weight: int
-    level: Optional[int] = field(default=None)
-    parent_name: Optional[str] = field(default=None, repr=True)
+    level: int | None = field(default=None)
+    parent_name: str | None = field(default=None, repr=True)
     parent: "Program" = field(init=False, repr=False)
     children_names: list[str] = field(default_factory=list, repr=False)
     children: list["Program"] = field(default_factory=list, repr=False)
@@ -106,7 +106,7 @@ class Tower:
             return prog.weight + sum(self.get_substack_weight(p) for p in prog.children_names)
 
     def create_tree(self, 
-                    parent_name: Optional[str] = None, 
+                    parent_name: str | None = None, 
                     level: int = 1, 
                     print_info: bool = False):
         if not parent_name:

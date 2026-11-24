@@ -1,17 +1,17 @@
 '''--- Day 4: Camp Cleanup ---'''
 
 from pathlib import Path
+
 from rich import print
-from copy import deepcopy
-from alive_progress import alive_it
+
 from advent_of_code.constants import DATA_DIR
 
 EXAMPLE = DATA_DIR / '2022_day4_example.txt'
 INPUT = DATA_DIR / '2022_day4_input.txt'
 
 def ingest_data(filename: Path) -> list[tuple[range, range]]:
-    with open(filename, 'r') as f:
-        line_list = [line.strip('\n') for line in f.readlines()]
+    with open(filename) as f:
+        line_list = [line.strip('\n') for line in f]
         range_pair_list = [x for x in [line.split(',') for line in line_list]]
         
     output_list = []
@@ -50,10 +50,10 @@ def part_two(filename: Path) -> int:
 
 def main():
     print(f"Part One (example):  {part_one(EXAMPLE)}") # 2
-    print(f"Part One (input):  {part_one(INPUT)}") # 
+    print(f"Part One (input):  {part_one(INPUT)}")
     print()
     print(f"Part Two (example):  {part_two(EXAMPLE)}") # 4
-    print(f"Part Two (input):  {part_two(INPUT)}") # 
+    print(f"Part Two (input):  {part_two(INPUT)}")
 
 if __name__ == '__main__':
     main()

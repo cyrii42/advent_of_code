@@ -2,6 +2,7 @@ from dataclasses import dataclass, field
 from enum import Enum
 from pathlib import Path
 from typing import NamedTuple
+
 from rich import print
 
 import advent_of_code as aoc
@@ -60,12 +61,12 @@ class Sue:
         answer_list: list[bool] = []
         for item in self.items:
             if item.type in [ItemType.CATS, ItemType.TREES]:
-                if item.type not in [ItemType(key) for key in TICKER_TAPE.keys()]:
+                if item.type not in [ItemType(key) for key in TICKER_TAPE]:
                     return False
                 ticker_tape_item = Item(item.type, TICKER_TAPE[item.type.value])
                 answer_list.append(item.num > ticker_tape_item.num)
             elif item.type in [ItemType.POMERANIANS, ItemType.GOLDFISH]:
-                if item.type not in [ItemType(key) for key in TICKER_TAPE.keys()]:
+                if item.type not in [ItemType(key) for key in TICKER_TAPE]:
                     return False
                 ticker_tape_item = Item(item.type, TICKER_TAPE[item.type.value])
                 answer_list.append(item.num < ticker_tape_item.num)
